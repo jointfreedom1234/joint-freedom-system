@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joint Freedom System — Remote Movement Coaching for Athletes</title>
+    <meta name="description" content="100% virtual athletic movement coaching. Eliminate the Re-Injury Anxiety Loop and return to high-capacity performance.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{noir:'#0A0E17',midnight:'#0F172A',border:'#1E293B',stark:'#FAFAFA',muted:'#94A3B8',jet:'#050505'}}}}</script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+        *{box-sizing:border-box}html{scroll-behavior:smooth}
+        body{background:#0F172A;font-family:'DM Sans',sans-serif;color:#94A3B8;-webkit-font-smoothing:antialiased;margin:0;line-height:1.65}
+        .display{font-family:'Playfair Display',serif}.sans{font-family:'Plus Jakarta Sans',sans-serif}.body-font{font-family:'DM Sans',sans-serif}
+        .hairline{height:1px;background:linear-gradient(90deg,transparent,rgba(30,41,59,0.7),transparent)}
+        .btn-primary{background:#FAFAFA;color:#050505;font-weight:700;border:none;cursor:pointer;transition:all 0.3s ease;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.02em}
+        .btn-primary:hover{background:#fff;transform:translateY(-1px);box-shadow:0 4px 24px rgba(250,250,250,0.12)}
+        .btn-outline{border:1px solid rgba(250,250,250,0.18);color:#FAFAFA;background:transparent;font-weight:600;cursor:pointer;transition:all 0.3s ease;font-family:'Plus Jakarta Sans',sans-serif}
+        .btn-outline:hover{border-color:rgba(250,250,250,0.4);background:rgba(250,250,250,0.03)}
+        .noir-card{background:#0A0E17;border:1px solid #1E293B;transition:all 0.35s ease}
+        .noir-card:hover{border-color:rgba(250,250,250,0.16)}
+        .accent-line{width:32px;height:1px;background:#FAFAFA}
+        .tag{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.14em;color:#FAFAFA;text-transform:uppercase;border:1px solid rgba(250,250,250,0.22);display:inline-block;padding:5px 14px}
+        .nav-blur{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+        .reveal{opacity:0;transform:translateY(24px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+        .step-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:rgba(250,250,250,0.06);line-height:1;position:absolute;top:-8px;left:-4px}
+        .input-field{background:#0A0E17;border:1px solid #1E293B;color:#FAFAFA;font-family:'DM Sans',sans-serif;font-size:0.875rem;padding:14px 16px;width:100%;transition:border-color 0.25s;outline:none}
+        .input-field:focus{border-color:rgba(250,250,250,0.5)}
+        .input-field::placeholder{color:#475569}
+        select.input-field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2394A3B8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+        .faq-toggle summary{list-style:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;color:#FAFAFA;font-size:0.95rem;padding:18px 0;border-bottom:1px solid #1E293B;display:flex;justify-content:space-between;align-items:center}
+        .faq-toggle summary::-webkit-details-marker{display:none}
+        .faq-toggle summary::after{content:'+';font-size:1.2rem;font-weight:300;color:#94A3B8;transition:transform 0.3s}
+        .faq-toggle[open] summary::after{content:'−'}
+        .faq-toggle .faq-body{padding:0 0 18px;color:#94A3B8;font-size:0.875rem;line-height:1.7}
+        @media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+    </style>
+</head>
+<body>
+    <nav id="nav" class="fixed top-0 left-0 right-0 z-50 nav-blur" style="background:rgba(15,23,42,0.88);border-bottom:1px solid #1E293B">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#" class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 flex items-center justify-center" style="border:1px solid rgba(250,250,250,0.22)"><span class="text-sm font-bold text-[#FAFAFA] display">JF</span></div>
+                    <span class="text-sm font-bold tracking-tight display text-[#FAFAFA]">Joint Freedom<span class="text-[#94A3B8] ml-0.5">System</span></span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#gap" class="text-xs font-medium text-[#94A3B8] hover:text-[#FAFAFA] transition-colors sans">The Gap</a>
+                    <a href="#framework" class="text-xs font-medium text-[#94A3B8] hover:text-[#FAFAFA] transition-colors sans">Framework</a>
+                    <a href="#services" class="text-xs font-medium text-[#94A3B8] hover:text-[#FAFAFA] transition-colors sans">Services</a>
+                    <a href="#proof" class="text-xs font-medium text-[#94A3B8] hover:text-[#FAFAFA] transition-colors sans">Results</a>
+                    <a href="#apply" class="btn-primary px-5 py-2.5 text-xs tracking-wide">Apply Now</a>
+                </div>
+                <button id="menu-btn" class="md:hidden text-[#94A3B8] p-2" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden border-t border-[#1E293B]" style="background:rgba(15,23,42,0.95);backdrop-filter:blur(20px)"><div class="px-6 py-5 space-y-4"><a href="#gap" class="block text-sm text-[#94A3B8] sans">The Gap</a><a href="#framework" class="block text-sm text-[#94A3B8] sans">Framework</a><a href="#services" class="block text-sm text-[#94A3B8] sans">Services</a><a href="#proof" class="block text-sm text-[#94A3B8] sans">Results</a><a href="#apply" class="btn-primary px-5 py-2.5 text-xs inline-block mt-2">Apply Now</a></div></div>
+    </nav>
+
+    <section class="relative pt-36 pb-24 md:pt-48 md:pb-36 px-6 lg:px-10 overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full blur-[150px] pointer-events-none opacity-[0.025]" style="background:radial-gradient(circle,#FAFAFA,transparent 70%)"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <p class="tag mb-8 reveal">✦ 100% Virtual Athletic Movement Coaching</p>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.06] tracking-tight mb-6 reveal display text-[#FAFAFA]" style="letter-spacing:-0.02em">Build a Joint System That Can Handle the True <span class="italic" style="border-bottom:2px solid #FAFAFA">Intensity</span> of Your Sport.</h1>
+            <p class="text-base sm:text-lg text-[#94A3B8] max-w-2xl mx-auto leading-relaxed mb-8 reveal body-font">Eliminate the Re-Injury Anxiety Loop. We build step-by-step remote movement progression systems for athletes transitioning from medical clearance back to high-capacity performance.</p>
+            <div class="reveal mb-6"><a href="#apply" class="btn-primary px-10 py-4 text-sm tracking-widest inline-flex items-center gap-2">START YOUR COMEBACK ROADMAP<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            <p class="text-xs text-[#64748B] reveal body-font tracking-wide">100% Remote / Async Video Analysis / Custom App Programming</p>
+        </div>
+    </section>
+    <div class="hairline max-w-6xl mx-auto"></div>
+
+    <section id="gap" class="py-24 md:py-32 px-6 lg:px-10">
+        <div class="max-w-4xl mx-auto reveal">
+            <p class="tag mb-4">The Hidden Problem</p><div class="accent-line mb-6"></div>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-8 display text-[#FAFAFA]" style="letter-spacing:-0.02em">Why Most Athletes Stay Trapped in the Re-Injury Anxiety Loop</h2>
+            <p class="text-[#94A3B8] text-base md:text-lg leading-relaxed mb-10 body-font">You got discharged. The surgeon signed off. The physio said you're good. But "good for daily life" and "ready to cut, sprint, and absorb contact at full match intensity" are separated by a gap that clinical rehab was never designed to bridge — and it's in that gap that athletes lose seasons, confidence, and their edge.</p>
+            <div class="grid sm:grid-cols-3 gap-5">
+                <div class="noir-card rounded-2xl p-7 reveal"><div class="accent-line mb-5"></div><h3 class="text-sm font-bold mb-3 sans text-[#FAFAFA] tracking-wide">The False Clearance Trap</h3><p class="text-xs text-[#94A3B8] leading-relaxed body-font">Cleared for walking, stairs, and light activity — but completely unprepared for the explosive deceleration, multi-directional cutting, and contact absorption your sport demands.</p></div>
+                <div class="noir-card rounded-2xl p-7 reveal"><div class="accent-line mb-5"></div><h3 class="text-sm font-bold mb-3 sans text-[#FAFAFA] tracking-wide">Generic Loading Protocols</h3><p class="text-xs text-[#94A3B8] leading-relaxed body-font">Three sets of ten on a leg press doesn't prepare a BJJ athlete for guard retention or a soccer player for a 50/50 challenge. Generic rehab ignores sport-specific biomechanics.</p></div>
+                <div class="noir-card rounded-2xl p-7 reveal"><div class="accent-line mb-5"></div><h3 class="text-sm font-bold mb-3 sans text-[#FAFAFA] tracking-wide">Hesitation &amp; Kinesiophobia</h3><p class="text-xs text-[#94A3B8] leading-relaxed body-font">Fear of re-injury disrupts motor timing. You brace when you should explode. You hesitate when you should commit. Your body is healed — but your movement system still doesn't trust it.</p></div>
+            </div>
+        </div>
+    </section>
+    <div class="hairline max-w-6xl mx-auto"></div>
+
+    <section id="framework" class="py-24 md:py-32 px-6 lg:px-10">
+        <div class="max-w-5xl mx-auto reveal">
+            <p class="tag mb-4">The Architecture</p><div class="accent-line mb-6"></div>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 display text-[#FAFAFA]" style="letter-spacing:-0.02em">The Joint Freedom System: 100% Remote Movement Architecture</h2>
+            <p class="text-[#94A3B8] text-base mb-14 max-w-2xl body-font">Four systematic phases — delivered entirely online — that bridge the gap between medical clearance and genuine sport readiness. No guesswork. No generic templates. No rushed timelines.</p>
+            <div class="space-y-6">
+                <div class="noir-card rounded-2xl p-6 md:p-8 flex gap-6 items-start relative overflow-hidden reveal"><div class="step-num">01</div><div class="relative z-10 flex-1"><div class="accent-line mb-4"></div><h3 class="text-lg font-bold mb-2 display text-[#FAFAFA]">Virtual Movement Screening &amp; Biomechanical Audit</h3><p class="text-[#94A3B8] text-sm leading-relaxed body-font">You submit video of key movement patterns from your phone. We perform frame-by-frame biomechanical analysis — joint angles, loading symmetry, compensation patterns, and range control — to identify the exact movement deficits holding you back. Every program starts with data, not assumptions.</p></div></div>
+                <div class="noir-card rounded-2xl p-6 md:p-8 flex gap-6 items-start relative overflow-hidden reveal"><div class="step-num">02</div><div class="relative z-10 flex-1"><div class="accent-line mb-4"></div><h3 class="text-lg font-bold mb-2 display text-[#FAFAFA]">Custom Loading &amp; Capacity Protocols</h3><p class="text-[#94A3B8] text-sm leading-relaxed body-font">Based on your audit, we build targeted tissue capacity protocols — isometric holds at specific joint angles, eccentric loading progressions, and sport-position-specific strength work. You're not doing generic exercises; you're systematically rebuilding the exact movement capacities your sport demands.</p></div></div>
+                <div class="noir-card rounded-2xl p-6 md:p-8 flex gap-6 items-start relative overflow-hidden reveal"><div class="step-num">03</div><div class="relative z-10 flex-1"><div class="accent-line mb-4"></div><h3 class="text-lg font-bold mb-2 display text-[#FAFAFA]">Dynamic Movement Integration</h3><p class="text-[#94A3B8] text-sm leading-relaxed body-font">Once capacity is rebuilt, we layer in speed, deceleration mechanics, and multi-directional change-of-direction drills. This is where confidence is forged — not through hope, but through progressive, calibrated exposure to the movement demands you'll face in competition.</p></div></div>
+                <div class="noir-card rounded-2xl p-6 md:p-8 flex gap-6 items-start relative overflow-hidden reveal"><div class="step-num">04</div><div class="relative z-10 flex-1"><div class="accent-line mb-4"></div><h3 class="text-lg font-bold mb-2 display text-[#FAFAFA]">Return-to-Play Testing &amp; Confidence Clearance</h3><p class="text-[#94A3B8] text-sm leading-relaxed body-font">Sport-specific readiness drills that replicate real match demands — reactive cutting under fatigue, contact absorption sequences, and full-intensity simulation blocks. You don't just feel ready. You have objective performance data proving you are.</p></div></div>
+            </div>
+        </div>
+    </section>
+    <div class="hairline max-w-6xl mx-auto"></div>
+
+    <section id="services" class="py-24 md:py-32 px-6 lg:px-10">
+        <div class="max-w-6xl mx-auto reveal">
+            <div class="text-center mb-16"><p class="tag mb-4">What You Get</p><div class="accent-line mx-auto mb-6"></div><h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 display text-[#FAFAFA]" style="letter-spacing:-0.02em">Everything Included in Your Remote Coaching Partnership</h2></div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="noir-card rounded-2xl p-8 reveal"><div class="accent-line mb-6"></div><h3 class="text-lg font-bold mb-3 display text-[#FAFAFA]">1-on-1 Remote Movement Coaching &amp; Biomechanical Feedback</h3><p class="text-[#94A3B8] text-sm leading-relaxed body-font mb-4">Weekly structured video coaching sessions where we review your movement quality, adjust programming in real time, and provide the external feedback loop that self-training can never replicate.</p><div class="pt-4 border-t border-[#1E293B]"><span class="text-[10px] font-semibold text-[#FAFAFA] tracking-widest sans">LIVE COACHING. REAL FEEDBACK.</span></div></div>
+                <div class="noir-card rounded-2xl p-8 reveal"><div class="accent-line mb-6"></div><h3 class="text-lg font-bold mb-3 display text-[#FAFAFA]">Individualised Mobile App Programming &amp; Progressive Loading</h3><p class="text-[#94A3B8] text-sm leading-relaxed body-font mb-4">Your entire program — warm-ups, capacity work, dynamic drills, and recovery protocols — delivered through a dedicated training app. Every session is updated based on your progress, not a pre-written template.</p><div class="pt-4 border-t border-[#1E293B]"><span class="text-[10px] font-semibold text-[#FAFAFA] tracking-widest sans">CUSTOM. ADAPTIVE. SPORT-SPECIFIC.</span></div></div>
+                <div class="noir-card rounded-2xl p-8 reveal"><div class="accent-line mb-6"></div><h3 class="text-lg font-bold mb-3 display text-[#FAFAFA]">Continuous Async Video Form Analysis &amp; Direct Messaging</h3><p class="text-[#94A3B8] text-sm leading-relaxed body-font mb-4">Send training clips anytime. You'll receive detailed form breakdowns, corrective cues, and programming adjustments — not days later, but within the same training window. Plus direct messaging access to your coach.</p><div class="pt-4 border-t border-[#1E293B]"><span class="text-[10px] font-semibold text-[#FAFAFA] tracking-widest sans">ALWAYS CONNECTED. NEVER ALONE.</span></div></div>
+            </div>
+        </div>
+    </section>
+    <div class="hairline max-w-6xl mx-auto"></div>
+
+    <section id="proof" class="py-24 md:py-32 px-6 lg:px-10">
+        <div class="max-w-5xl mx-auto reveal">
+            <p class="tag mb-4">Athlete Outcomes</p><div class="accent-line mb-6"></div>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-12 display text-[#FAFAFA]" style="letter-spacing:-0.02em">Structured Comeback Journeys</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="noir-card rounded-2xl p-7 reveal"><div class="flex items-center gap-2 mb-4"><span class="text-xs font-bold text-[#FAFAFA] sans tracking-widest">ACL RETURN-TO-PITCH</span></div><div class="accent-line mb-4"></div><p class="text-[#94A3B8] text-sm leading-relaxed body-font mb-4">Competitive soccer player, 11 months post-ACL reconstruction. Structurally cleared but experiencing severe hesitation on planted cutting and sprint deceleration. Through our 4-phase remote progression — starting with isometric angle-specific holds and progressing through reactive agility drills — returned to full match play with objective confidence metrics matching pre-injury baselines.</p><div class="pt-4 border-t border-[#1E293B]"><span class="text-[10px] text-[#64748B] sans tracking-wide">OUTCOME: FULL RETURN-TO-PLAY · 14 WEEKS</span></div></div>
+                <div class="noir-card rounded-2xl p-7 reveal"><div class="flex items-center gap-2 mb-4"><span class="text-xs font-bold text-[#FAFAFA] sans tracking-widest">PATELLAR LOAD READINESS</span></div><div class="accent-line mb-4"></div><p class="text-[#94A3B8] text-sm leading-relaxed body-font mb-4">BJJ purple belt with chronic patellar tendinopathy. Years of "rest it until it feels better" cycles leading to progressive deconditioning and loss of confidence in guard work. Remote video audit revealed significant quadriceps eccentric control deficit. Custom eccentric loading protocol + gradual return to mat-based positional drilling restored full training capacity.</p><div class="pt-4 border-t border-[#1E293B]"><span class="text-[10px] text-[#64748B] sans tracking-wide">OUTCOME: PAIN-FREE ROLLING · 10 WEEKS</span></div></div>
+                <div class="noir-card rounded-2xl p-7 reveal"><div class="flex items-center gap-2 mb-4"><span class="text-xs font-bold text-[#FAFAFA] sans tracking-widest">ANKLE RANGE RECONSTRUCTION</span></div><div class="accent-line mb-4"></div><p class="text-[#94A3B8] text-sm leading-relaxed body-font mb-4">Trail runner with recurring lateral ankle instability after multiple sprains. Standard rehab had restored basic range but left significant deficits in single-leg dynamic balance and reactive proprioception on uneven surfaces. Remote coaching focused on progressive single-leg perturbation training and sport-specific trail simulation drills.</p><div class="pt-4 border-t border-[#1E293B]"><span class="text-[10px] text-[#64748B] sans tracking-wide">OUTCOME: CONFIDENT TRAIL RETURN · 8 WEEKS</span></div></div>
+            </div>
+        </div>
+    </section>
+    <div class="hairline max-w-6xl mx-auto"></div>
+
+    <section class="py-24 md:py-32 px-6 lg:px-10">
+        <div class="max-w-3xl mx-auto reveal">
+            <p class="tag mb-4">Common Questions</p><div class="accent-line mb-6"></div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-10 display text-[#FAFAFA]" style="letter-spacing:-0.02em">How Remote Coaching Actually Works</h2>
+            <div class="space-y-0">
+                <details class="faq-toggle"><summary>How does movement assessment work online without in-person contact?</summary><div class="faq-body">We use frame-by-frame video biomechanical analysis. You film specific movement patterns from standardised angles using your phone. Our coaches analyse joint angles, loading symmetry, compensatory strategies, and range control — often with more precision than a static in-person assessment because we can replay, slow down, and measure against objective benchmarks. This is the same methodology used in remote high-performance sport settings worldwide.</div></details>
+                <details class="faq-toggle"><summary>What equipment do I need?</summary><div class="faq-body">Minimal. Most athletes work with resistance bands, a few dumbbells or kettlebells, and bodyweight. We design protocols that work with what you have — if you have access to a full gym, we'll use it. If you're training from a living room with a yoga mat and a band, we'll build an equally effective program around that. The methodology adapts to your environment, not the other way around.</div></details>
+                <details class="faq-toggle"><summary>Is this medical physical therapy?</summary><div class="faq-body">No. Joint Freedom System provides non-medical athletic movement coaching and performance programming. We work with athletes who have already been medically cleared — our role is to bridge the gap between clearance and competition. We do not diagnose, treat, or rehabilitate injuries. If you're currently under active medical care or have not yet been cleared for exercise, continue working with your healthcare provider.</div></details>
+                <details class="faq-toggle"><summary>How long does the typical progression take?</summary><div class="faq-body">Most athletes complete the full 4-phase framework in 8 to 16 weeks, depending on starting capacity, training consistency, and sport demands. Some move faster; contact and multi-directional sport athletes often benefit from a more gradual, systematic exposure. There are no rushed milestones — each phase is cleared based on objective performance data, not calendar dates.</div></details>
+                <details class="faq-toggle"><summary>What's the difference between this and a regular online training program?</summary><div class="faq-body">Generic online programs give you exercises. We give you a systematic, coach-led progression architecture. Every phase is built from your individual movement assessment data, every session adapts based on your video feedback, and you have direct messaging access to a coach who reviews your movement quality — not just whether you completed the workout. This is coaching, not content.</div></details>
+            </div>
+        </div>
+    </section>
+    <div class="hairline max-w-6xl mx-auto"></div>
+
+    <section id="apply" class="py-24 md:py-32 px-6 lg:px-10">
+        <div class="max-w-2xl mx-auto reveal">
+            <p class="tag mb-4">Get Started</p><div class="accent-line mb-6"></div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3 display text-[#FAFAFA]" style="letter-spacing:-0.02em">Apply for Remote Movement Coaching</h2>
+            <p class="text-[#94A3B8] text-sm mb-10 body-font">We limit active virtual athlete intakes to ensure 1-on-1 precision. Tell us about your situation and we'll respond within 24 hours with next steps.</p>
+            <form class="space-y-5" onsubmit="event.preventDefault();alert('Application received — we\'ll be in touch within 24 hours.')">
+                <div><label class="block text-xs font-semibold text-[#FAFAFA] mb-2 sans tracking-wide">FULL NAME</label><input type="text" class="input-field rounded-lg" placeholder="Your full name" required></div>
+                <div><label class="block text-xs font-semibold text-[#FAFAFA] mb-2 sans tracking-wide">EMAIL ADDRESS</label><input type="email" class="input-field rounded-lg" placeholder="you@example.com" required></div>
+                <div><label class="block text-xs font-semibold text-[#FAFAFA] mb-2 sans tracking-wide">PRIMARY JOINT / SPORT FOCUS</label><input type="text" class="input-field rounded-lg" placeholder="e.g. Knee — Soccer, Shoulder — BJJ" required></div>
+                <div><label class="block text-xs font-semibold text-[#FAFAFA] mb-2 sans tracking-wide">CURRENT MOVEMENT LIMITATIONS</label><select class="input-field rounded-lg" required><option value="" disabled selected>Select your primary limitation...</option><option>Hesitation / fear during sport-specific movements</option><option>Pain or discomfort during loading</option><option>Stiffness / restricted range of motion</option><option>Loss of speed, power, or agility</option><option>Lack of confidence in the injured area</option><option>Unsure — need professional assessment</option></select></div>
+                <button type="submit" class="btn-primary w-full py-4 text-sm tracking-widest">SUBMIT APPLICATION</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="border-t border-[#1E293B] py-14 px-6 lg:px-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 mb-10">
+                <div>
+                    <div class="flex items-center gap-2 mb-3"><div class="w-7 h-7 flex items-center justify-center" style="border:1px solid rgba(250,250,250,0.22)"><span class="text-[10px] font-bold text-[#FAFAFA] display">JF</span></div><span class="text-sm font-bold display text-[#FAFAFA]">Joint Freedom<span class="text-[#94A3B8]">System</span></span></div>
+                    <p class="text-xs text-[#94A3B8] body-font">© 2026 Joint Freedom System LLC.<br>All Rights Reserved.</p>
+                    <p class="text-[10px] text-[#64748B] body-font mt-2">1309 Coffeen Ave STE 1200<br>Sheridan, WY 82801-5777</p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-[#FAFAFA] mb-3 sans tracking-wide">SUPPORT</p>
+                    <a href="mailto:kevinelwoodpt@gmail.com" class="text-xs text-[#94A3B8] hover:text-[#FAFAFA] transition-colors body-font">kevinelwoodpt@gmail.com</a>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-[#FAFAFA] mb-3 sans tracking-wide">LEGAL</p>
+                    <div class="space-y-2"><a href="privacy.html" class="block text-xs text-[#94A3B8] hover:text-[#FAFAFA] transition-colors body-font">Privacy Policy</a><a href="terms.html" class="block text-xs text-[#94A3B8] hover:text-[#FAFAFA] transition-colors body-font">Terms of Service</a></div>
+                </div>
+            </div>
+            <div class="hairline mb-8"></div>
+            <p class="text-[10px] text-[#64748B] leading-relaxed max-w-3xl body-font"><strong class="text-[#94A3B8]">DISCLAIMER:</strong> Joint Freedom System LLC provides non-medical athletic movement coaching, performance programming, and educational resources. Our services do not constitute medical advice, physical therapy, diagnosis, or treatment. Always consult a licensed healthcare professional before beginning any intensive physical exercise program.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('menu-btn').addEventListener('click',()=>document.getElementById('mobile-menu').classList.toggle('hidden'));
+        document.querySelectorAll('#mobile-menu a').forEach(l=>l.addEventListener('click',()=>document.getElementById('mobile-menu').classList.add('hidden')));
+        const nav=document.getElementById('nav');window.addEventListener('scroll',()=>{nav.style.background=window.scrollY>20?'rgba(15,23,42,0.96)':'rgba(15,23,42,0.88)'});
+        (function(){const o=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible')})},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.reveal').forEach(el=>o.observe(el))})();
+    </script>
+</body>
+</html>
